@@ -1,0 +1,41 @@
+# ┌────────────────────────────────────────────────────────────┐
+# │  LwRestart — рестарт с боссбаром и сообщениями в чате      │
+# └────────────────────────────────────────────────────────────┘
+# Все тексты поддерживают MiniMessage и старые &-коды.
+
+settings:
+  # Сколько секунд использовать, если в команде не указано время
+  default-seconds: 300
+  # Максимальный отсчёт (сек)
+  max-seconds: 86400
+  # Команды от консоли в момент рестарта
+  finish-commands:
+    - "restart"
+
+  bossbar:
+    enabled: true
+    color: RED          # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    overlay: PROGRESS   # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+
+  # На каких секундах писать в чат
+  announce-seconds: [600, 300, 180, 120, 60, 30, 15, 10, 5, 4, 3, 2, 1]
+  # И каждую секунду, когда осталось меньше этого значения
+  announce-every-second-below: 10
+
+messages:
+  # Префикс в том же стиле, что и сообщение о запуске
+  prefix: "<gray>⎰ <gradient:#FF5F6D:#FFC371><bold>LwRestart</bold></gradient> <gray>⎱</gray> "
+  # Строка в чате: то же оформление, что у сообщений о запуске
+  countdown: "<gray>● <gray>Рестарт через <white><time></white>"
+  bossbar: "<gradient:#FF5F6D:#FFC371><bold>РЕСТАРТ</bold></gradient> <dark_gray>•</dark_gray> <white><time></white>"
+  started: "<green>● Обратный отсчёт запущен: <white><time></white>"
+  cancelled: "<yellow>● Рестарт отменён."
+  finished: "<red>● Сервер уходит на рестарт!"
+  not-running: "<gray>● Рестарт не запланирован."
+  status: "<gray>● До рестарта: <white><time></white> <dark_gray>(прогресс <white><percent>%</white>)</dark_gray>"
+  already-running: "<yellow>● Отсчёт перезапущен."
+  too-long: "<red>● Слишком большой интервал. Максимум: <white><max></white>"
+  invalid-time: "<red>● Не понял время. Примеры: <white>/lwrestart 300</white>, <white>/lwrestart 5m</white>, <white>/lwrestart 1h30m</white>"
+  usage: "<gray>● Использование: <white>/lwrestart <секунды></white>, <white>/lwrestart cancel</white>, <white>/lwrestart status</white>"
+  no-permission: "<red>● Недостаточно прав."
+  reload: "<green>● Конфигурация перезагружена."

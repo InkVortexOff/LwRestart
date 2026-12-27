@@ -1,0 +1,21 @@
+name: LwRestart
+version: '${project.version}'
+main: ru.decryptovsky.lwrestart.LwRestartPlugin
+api-version: '1.21'
+authors: [decryptovsky]
+description: Рестарт сервера с боссбаром и оповещениями в чате
+author: InkVortexOff
+
+commands:
+  lwrestart:
+    description: Запускает обратный отсчёт до рестарта
+    usage: /lwrestart <секунды|5m|cancel|status>
+    aliases: [restartlw]
+
+permissions:
+  lwrestart.admin:
+    description: Запуск и отмена рестарта
+    default: op
+  lwrestart.status:
+    description: Просмотр статуса рестарта
+    default: true
